@@ -1,0 +1,177 @@
+/*
+  style.css
+  ─────────────────────────────────────────────────────────
+  EN: CSS controls how the page LOOKS.
+      We use "selectors" to target HTML elements and apply
+      "properties" like color, font-size, padding, etc.
+  BG: CSS контролира как изглежда страницата.
+      Използваме "селектори" за HTML елементи и "свойства"
+      като цвят, размер, разстояние и т.н.
+  ─────────────────────────────────────────────────────────
+*/
+
+/* CSS Variables — reusable values / преизползваеми стойности */
+:root {
+  --bg:      #0f1117;
+  --surface: #1a1d27;
+  --border:  #2e3350;
+  --accent:  #5b8af5;
+  --orange:  #f5a623;
+  --red:     #f55b5b;
+  --text:    #e8eaf6;
+  --muted:   #7b82a8;
+  --r:       12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  gap: 24px;
+}
+
+/* ── Header ── */
+header { text-align: center; }
+header h1 {
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+header p { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+
+/* ── Layout ── */
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 760px;
+}
+@media (max-width: 640px) { .app { grid-template-columns: 1fr; } }
+
+/* ── Calculator ── */
+.calculator {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Display */
+.display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: right;
+}
+#expression { font-size: 0.75rem; color: var(--muted); min-height: 16px; }
+#display    { font-size: 2rem; font-weight: 700; min-height: 40px; }
+#display.error { color: var(--red); font-size: 1rem; }
+
+/* Button grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.btn {
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 16px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.08s, filter 0.1s;
+}
+.btn:active { transform: scale(0.92); }
+
+.btn.num   { background: #22263a; color: var(--text);   border: 1px solid var(--border); }
+.btn.op    { background: #1e2d5a; color: var(--accent); border: 1px solid #2a3d7a; }
+.btn.eq    { background: var(--accent); color: #fff; grid-column: span 2; }
+.btn.clear { background: #3a1a1a; color: var(--red);    border: 1px solid #5a2a2a; }
+.btn.back  { background: #22263a; color: var(--orange); border: 1px solid var(--border); }
+.btn.wide  { grid-column: span 2; }
+
+.btn:hover { filter: brightness(1.35); }
+
+/* ── Right Panel ── */
+.right-panel { display: flex; flex-direction: column; gap: 16px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.panel-title { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+.badge {
+  font-size: 0.7rem;
+  background: #22263a;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 2px 10px;
+  color: var(--muted);
+}
+
+/* JSON output */
+#json-output {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #a8c4ff;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* Tasks list */
+.tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tasks li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+}
+.tasks li b  { color: var(--accent); margin-right: 6px; }
+.tasks li span { color: var(--muted); }
+.tasks li code { background: #22263a; padding: 1px 5px; border-radius: 4px; color: var(--orange); }
+.tasks li.done { opacity: 0.45; text-decoration: line-through; }
+
+/* Footer */
+footer {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+}
+footer code { color: var(--orange); }

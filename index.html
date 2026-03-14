@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Calculator Lesson</title>
+  <!--
+    EN: Link to our CSS file for styles, and JS file for logic.
+    BG: Свързваме CSS файла за стилове и JS файла за логика.
+  -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>JS Calculator</h1>
+    <p>CS Lesson · Урок по програмиране</p>
+  </header>
+
+  <main class="app">
+
+    <!-- LEFT: Calculator -->
+    <!--
+      EN: Buttons call JavaScript functions defined in app.js
+          e.g. onclick="appendNumber('7')" calls appendNumber("7")
+      BG: Бутоните извикват функции от app.js
+    -->
+    <section class="calculator">
+
+      <div class="display">
+        <div id="expression">—</div>
+        <div id="display">0</div>
+      </div>
+
+      <div class="buttons">
+        <!-- Row 1 -->
+        <button class="btn clear"  onclick="clearAll()">C</button>
+        <button class="btn back"   onclick="backspace()">⌫</button>
+        <button class="btn num"    onclick="appendDecimal()">.</button>
+        <button class="btn op"     onclick="setOperator('÷')">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn num" onclick="appendNumber('7')">7</button>
+        <button class="btn num" onclick="appendNumber('8')">8</button>
+        <button class="btn num" onclick="appendNumber('9')">9</button>
+
+        <!--
+          ╔══════════════════════════════════════╗
+          ║  [TASK 1 / ЗАДАЧА 1]                 ║
+          ║  EN: Add a × button here!            ║
+          ║      onclick="setOperator('×')"      ║
+          ║  BG: Добави бутон × тук!             ║
+          ╚══════════════════════════════════════╝
+        -->
+
+        <!-- Row 3 -->
+        <button class="btn num" onclick="appendNumber('4')">4</button>
+        <button class="btn num" onclick="appendNumber('5')">5</button>
+        <button class="btn num" onclick="appendNumber('6')">6</button>
+        <button class="btn op"  onclick="setOperator('−')">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn num" onclick="appendNumber('1')">1</button>
+        <button class="btn num" onclick="appendNumber('2')">2</button>
+        <button class="btn num" onclick="appendNumber('3')">3</button>
+        <button class="btn op"  onclick="setOperator('+')">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn num wide" onclick="appendNumber('0')">0</button>
+        <button class="btn eq"       onclick="calculate()">=</button>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: Info panels -->
+    <section class="right-panel">
+
+      <!-- JSON History -->
+      <!--
+        EN: Every = press adds an entry to history[] (in app.js).
+            We display it here as JSON — a standard data format.
+        BG: Всяко = добавя запис към history[] (в app.js).
+            Показваме го като JSON — стандартен формат за данни.
+      -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">📦 History as JSON</span>
+          <span id="history-count" class="badge">0 entries</span>
+        </div>
+        <pre id="json-output">[ ]  ← press = to see JSON</pre>
+      </div>
+
+      <!-- Tasks -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">📝 Tasks / Задачи</span>
+        </div>
+        <ul class="tasks">
+          <li id="t1"><b>01</b> Add <code>×</code> multiply button <span>· добави бутон умножение</span></li>
+          <li id="t2"><b>02</b> Add <code>%</code> modulo button <span>· добави бутон остатък</span></li>
+          <li id="t3"><b>03</b> Fix divide by zero error <span>· поправи деление на нула</span></li>
+          <li id="t4"><b>04</b> Add "Copy JSON" button <span>· добави "Копирай JSON" бутон</span></li>
+          <li id="t5"><b>05★</b> Add keyboard input support <span>· добави клавиатура</span></li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Open <code>index.html</code> · <code>style.css</code> · <code>app.js</code> in a text editor to read and edit the code.
+  </footer>
+
+  <!-- EN: Load JS last so HTML is ready when JS runs  -->
+  <!-- BG: JS се зарежда накрая, за да е готов HTML-ът -->
+  <script src="app.js"></script>
+</body>
+</html>
